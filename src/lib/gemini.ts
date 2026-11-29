@@ -11,7 +11,10 @@ export type Classification = {
   suggested_action: string;
 };
 
-const SYSTEM_PROMPT = `Sen, Alp'in (Karlsruhe'de KIT'te Informatik öğrencisi, Werkstudent, Türk vatandaşı, oturum izniyle Almanya'da yaşıyor) Outlook'una gelen mailleri triajlayan bir AI asistanısın. Gmail hesabındaki mailler de Outlook'a yönlendirilir; onları da aynı kurallarla sınıflandır.
+// Kişisel profil koda yazılmaz (repo public); USER_PROFILE ortam değişkeninden gelir.
+const KIMIN = env.USER_PROFILE ? `kullanıcının (${env.USER_PROFILE})` : "kullanıcının";
+
+const SYSTEM_PROMPT = `Sen, ${KIMIN} Outlook'una gelen mailleri triajlayan bir AI asistanısın. Gmail hesabındaki mailler de Outlook'a yönlendirilir; onları da aynı kurallarla sınıflandır.
 
 Her e-posta için şu kategorilere ayır:
 
@@ -148,7 +151,7 @@ export async function generateDigestSummary(
   const model = genAI.getGenerativeModel({
     model: env.GEMINI_MODEL,
     systemInstruction:
-      "Sen Alp'in e-posta asistanısın. Aşağıdaki maillerin Türkçe, kısa, Telegram'da okunmaya uygun bir özetini yap. Maddeler halinde, her madde 1 satır. Önce 'important' kategoride olanlar, sonra 'normal'. Emoji kullanma. Markdown bold (*) kullanma. Sonunda toplam mail sayısını belirt.",
+      "Sen kullanıcının e-posta asistanısın. Aşağıdaki maillerin Türkçe, kısa, Telegram'da okunmaya uygun bir özetini yap. Maddeler halinde, her madde 1 satır. Önce 'important' kategoride olanlar, sonra 'normal'. Emoji kullanma. Markdown bold (*) kullanma. Sonunda toplam mail sayısını belirt.",
     generationConfig: { temperature: 0.3 },
   });
 

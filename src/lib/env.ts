@@ -24,6 +24,8 @@ const envSchema = z
 
   // Comma-separated own addresses; mails sent from these (Sent Items) are skipped.
   OWN_ADDRESSES: z.string().default(""),
+  // Optional one-line description of the user, added to the triage prompt (kept out of the repo).
+  USER_PROFILE: z.string().default(""),
 
   CRON_SECRET: z.string().min(16),
   ENCRYPTION_KEY: z.string().length(64), // 32 bytes hex = 64 chars
@@ -50,6 +52,7 @@ export const env = envSchema.parse({
   UPSTASH_REDIS_REST_TOKEN: process.env.UPSTASH_REDIS_REST_TOKEN,
 
   OWN_ADDRESSES: process.env.OWN_ADDRESSES,
+  USER_PROFILE: process.env.USER_PROFILE,
   CRON_SECRET: process.env.CRON_SECRET,
   ENCRYPTION_KEY: process.env.ENCRYPTION_KEY,
 });
